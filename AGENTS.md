@@ -1,6 +1,6 @@
 > 本文件面向 AI 助手（与 `CLAUDE.md` 内容相同）。人类开发者请看 [README.md](README.md)。
 
-本仓库是独立的 Python / FastAPI 后端模板，可单独部署，也可作为 monorepo 中的签发方或验证方服务。实施方案与批次见 [TEMPLATE_PLAN.md](TEMPLATE_PLAN.md)；改造按 §15 分批进行，尚未完成的批次中 v1 实现仍在原位。
+本仓库是独立的 Python / FastAPI 后端模板，可单独部署，也可作为 monorepo 中的签发方或验证方服务。实施方案与批次见 [TEMPLATE_PLAN.md](TEMPLATE_PLAN.md)。
 
 ## 协作规则
 
