@@ -162,6 +162,7 @@ Pydantic 错误类型 → `rule`（按顺序匹配，先匹配到的生效）：
 | `string_too_short` / `string_too_long` | `minLength` / `maxLength` |
 | `greater_than(_equal)` / `less_than(_equal)` | `min` / `max` |
 | `string_pattern_mismatch` | `pattern` |
+| `date_parsing`、`date_from_datetime_parsing`、`date_from_datetime_inexact`、`datetime_parsing`、`datetime_from_date_parsing`，输入为字符串时 | `format`，`params.format` 为 `date` / `date-time` |
 | 其余 `*_type`、`*_parsing`，以及 `int_from_float` | `type` |
 | `PydanticCustomError("exists", ...)` 及其他自定义类型 | 类型名原样（lowerCamelCase） |
 | 未匹配 | `format`，并记 warn 日志 |

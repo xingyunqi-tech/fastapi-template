@@ -25,9 +25,10 @@ _CN_MOBILE_RE: Final = re.compile(r"1[3-9][0-9]{9}")
 _E164_RE: Final = re.compile(r"\+[1-9][0-9]{6,14}")
 _STRICT_SCALARS: Final = frozenset({"int", "float", "bool"})
 _OFFSET_DATETIME_RE: Final = re.compile(
-    r"[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt ][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?"
-    r"(?:[Zz]|[+-][0-9]{2}:[0-9]{2})"
+    r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?"
+    r"(?:Z|[+-][0-9]{2}:[0-9]{2})"
 )
+_DATE_RE: Final = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 INT32_MAX: Final = 2**31 - 1
 
 
@@ -85,7 +86,9 @@ def _require_offset(value: Any) -> Any:
     if not isinstance(value, str):
         raise PydanticCustomError("datetime_type", "Input should be an RFC 3339 string")
     if not _OFFSET_DATETIME_RE.fullmatch(value):
-        raise PydanticCustomError("format", "Input should be an RFC 3339 date-time with offset")
+        raise PydanticCustomError(
+            "format", "Input should be an RFC 3339 date-time with offset", {"format": "date-time"}
+        )
     return value
 
 
@@ -97,7 +100,20 @@ UtcDatetime = Annotated[
     WithJsonSchema({"type": "string", "format": "date-time"}),
 ]
 
-Date = Annotated[date, WithJsonSchema({"type": "string", "format": "date"})]
+
+def _require_date_string(value: Any) -> Any:
+    if isinstance(value, str) and not _DATE_RE.fullmatch(value):
+        raise PydanticCustomError(
+            "format", "Input should be a date in YYYY-MM-DD format", {"format": "date"}
+        )
+    return value
+
+
+Date = Annotated[
+    date,
+    BeforeValidator(_require_date_string),
+    WithJsonSchema({"type": "string", "format": "date"}),
+]
 
 
 def _normalize_email(value: Any) -> Any:

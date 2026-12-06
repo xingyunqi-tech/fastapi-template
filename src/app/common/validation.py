@@ -43,6 +43,14 @@ _EXACT: Final[Mapping[str, str]] = {
     "int_from_float": "type",
 }
 
+_TEMPORAL_FORMATS: Final[Mapping[str, str]] = {
+    "date_parsing": "date",
+    "date_from_datetime_parsing": "date",
+    "date_from_datetime_inexact": "date",
+    "datetime_parsing": "date-time",
+    "datetime_from_date_parsing": "date-time",
+}
+
 _PARAMS: Final[Mapping[str, tuple[str, ...]]] = {
     "min": ("ge", "gt"),
     "max": ("le", "lt"),
@@ -117,6 +125,11 @@ def _params(rule: str, error: Mapping[str, Any]) -> dict[str, Any] | None:
 def to_field_error(error: Mapping[str, Any]) -> FieldError:
     error_type = str(error.get("type", ""))
     field = field_path(error.get("loc", ()))
+    temporal = _TEMPORAL_FORMATS.get(error_type)
+    if temporal is not None:
+        if isinstance(error.get("input"), str):
+            return FieldError(field, "format", {"format": temporal})
+        return FieldError(field, "type")
     rule = _rule(error_type)
     if rule is None:
         logger.warning("Unmapped validation error type %s at %s", error_type, field)

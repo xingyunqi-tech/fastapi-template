@@ -46,6 +46,7 @@ class ProbeInput(ApiModel):
     lines: list[Line] = Field(default_factory=list)
     ref: UUID | None = None
     at: UtcDatetime | None = None
+    day: Date | None = None
 
 
 class ProbeTypes(ApiModel):
